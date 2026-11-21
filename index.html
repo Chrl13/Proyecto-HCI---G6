@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BellasBotique — Carrito de compras</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/datos.js" defer></script>
+  <script src="js/carrito.js" defer></script>
+</head>
+<body>
+  <header>
+    <p>BELLASBOTIQUE</p>
+    <h1>Carrito de compras</h1>
+    <nav aria-label="Navegación del módulo">
+      <a href="index.html" aria-current="page">Carrito</a>
+      <a href="paginas/pago.html">Pago</a>
+      <a href="paginas/facturas.html">Facturas</a>
+    </nav>
+  </header>
+  <main>
+    <section aria-labelledby="titulo-ejemplos">
+      <h2 id="titulo-ejemplos">Productos de prueba</h2>
+      <p>Estos ejemplos permiten probar el carrito mientras se conecta el catálogo.</p>
+      <div id="productos" class="productos"></div>
+    </section>
+
+    <section aria-labelledby="titulo-carrito">
+      <h2 id="titulo-carrito">Tu carrito</h2>
+      <div id="carrito"></div>
+      <p class="importe">Subtotal: <strong id="subtotal"></strong></p>
+      <p>El impuesto del 13 % se detalla en el paso de pago.</p>
+      <button id="continuar" type="button">Continuar al pago</button>
+    </section>
+    <p id="mensaje" role="status" aria-live="polite"></p>
+  </main>
+  <footer>BellasBotique — Prototipo Grupo 6</footer>
+</body>
+</html>

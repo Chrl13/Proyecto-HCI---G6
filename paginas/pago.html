@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BellasBotique — Resumen y pago</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/pago.js" defer></script>
+</head>
+<body>
+  <header>
+    <p>BELLASBOTIQUE</p>
+    <h1>Resumen y pago</h1>
+    <nav aria-label="Navegación del módulo">
+      <a href="../index.html">Carrito</a>
+      <a href="../paginas/pago.html" aria-current="page">Pago</a>
+      <a href="../paginas/facturas.html">Facturas</a>
+    </nav>
+  </header>
+  <main>
+    <section aria-labelledby="titulo-resumen">
+      <h2 id="titulo-resumen">Tu compra</h2>
+      <div id="resumen"></div>
+      <p>Subtotal: <strong id="subtotal"></strong></p>
+      <p>Impuesto (13 %): <strong id="impuesto"></strong></p>
+      <p class="importe">Total: <strong id="total"></strong></p>
+        <form id="formulario-pago">
+          <label for="cliente">Nombre del cliente (opcional)</label>
+          <input id="cliente" name="cliente" maxlength="80" autocomplete="name">
+          <label for="metodo">Método de pago</label>
+          <select id="metodo" name="metodo" required>
+            <option value="Efectivo">Efectivo</option>
+            <option value="Tarjeta">Tarjeta</option>
+            <option value="SINPE">SINPE</option>
+          </select>
+          <p class="nota">Pago simulado. No se solicitan datos bancarios ni se realizan cobros.</p>
+          <button id="confirmar" type="submit">Confirmar compra simulada</button>
+        </form>
+    </section>
+    <p id="mensaje" role="status" aria-live="polite"></p>
+  </main>
+  <footer>BellasBotique — Prototipo universitario</footer>
+</body>
+</html>

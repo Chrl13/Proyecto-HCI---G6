@@ -1,0 +1,293 @@
+/* 1. Estilos generales */
+:root {
+    font-family: "Arial Narrow", Arial, sans-serif;
+    color: #111111;
+    background: #faf8f2;
+    line-height: 1.5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+}
+
+/* 2. Encabezado */
+header {
+    background: #faf8f2;
+    color: #111111;
+    padding: 32px 20px 0;
+    text-align: center;
+    border-top: 6px solid #111111;
+    border-bottom: 1px solid #111111;
+}
+
+header p {
+    margin: 0;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: normal;
+    letter-spacing: -2px;
+}
+
+h1 {
+    margin: 8px 0 24px;
+    font-size: 0.85rem;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+h2 {
+    margin-top: 0;
+    font-size: 1.3rem;
+    font-weight: normal;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* 3. Contenido y productos */
+main {
+    max-width: 1120px;
+    margin: auto;
+    padding: 40px 24px;
+}
+
+section {
+    background: transparent;
+    border-bottom: 1px solid #c8c5bd;
+    padding: 0 0 32px;
+    margin-bottom: 32px;
+}
+
+.productos {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.producto {
+    background: #eeede6;
+    padding: 16px;
+}
+
+.producto h3 {
+    margin-bottom: 4px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 1.25rem;
+}
+
+.producto img {
+    width: 100%;
+    height: 220px;
+}
+
+.producto button {
+    width: 100%;
+}
+
+img {
+    width: 76px;
+    height: 86px;
+    object-fit: cover;
+    background: #e5e2d9;
+}
+
+.fila {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #d8d5cc;
+    padding: 16px 0;
+    flex-wrap: wrap;
+}
+
+.detalle {
+    flex: 1;
+    min-width: 130px;
+}
+
+.detalle p {
+    margin: 6px 0;
+}
+
+.controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* 4. Botones y formulario */
+button,
+select,
+input {
+    font: inherit;
+    padding: 12px 16px;
+}
+
+button {
+    background: #111111;
+    color: #ffffff;
+    border: 1px solid #111111;
+    border-radius: 18px;
+    min-height: 44px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #35352f;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+button.secundario {
+    background: #111111;
+    color: #ffffff;
+}
+
+button.secundario:hover {
+    background: #35352f;
+}
+
+.controles button {
+    background: transparent;
+    color: #111111;
+}
+
+.controles button:hover {
+    background: #e5e2d9;
+}
+
+label {
+    display: block;
+    margin: 16px 0 8px;
+}
+
+input,
+select {
+    width: 100%;
+    border: 1px solid #88867e;
+    border-radius: 0;
+    background: #faf8f2;
+    color: #111111;
+}
+
+:focus-visible {
+    outline: 3px solid #386087;
+    outline-offset: 3px;
+}
+
+.importe {
+    font-size: 1.15rem;
+    border-top: 1px solid #111111;
+    padding-top: 16px;
+}
+
+.nota,
+footer {
+    color: #55544f;
+    font-size: .9rem;
+    line-height: 1.5;
+}
+
+#mensaje {
+    color: #111111;
+    font-weight: bold;
+}
+
+/* 5. Facturas */
+#factura {
+    margin-top: 24px;
+    border-top: 2px solid #111111;
+    padding-top: 20px;
+    overflow-wrap: anywhere;
+}
+
+.tabla {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    text-align: left;
+    padding: 12px 8px;
+    border-bottom: 1px solid #c8c5bd;
+}
+
+th {
+    background: #eeede6;
+    font-weight: normal;
+    text-transform: uppercase;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #eeede6;
+    border-top: 1px solid #c8c5bd;
+}
+
+/* Navegación compartida */
+nav {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+nav a {
+    color: #111111;
+    padding: 12px 8px;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    border-bottom: 2px solid transparent;
+}
+
+nav a:hover {
+    border-bottom-color: #88867e;
+}
+
+nav a[aria-current="page"] {
+    font-weight: bold;
+    border-bottom-color: #111111;
+}
+
+/* 6. Telefonos */
+@media (max-width: 700px) {
+    .productos {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding-bottom: 24px;
+    }
+
+    main {
+        padding: 28px 16px;
+    }
+
+    .producto img {
+        height: 180px;
+    }
+
+    #continuar,
+    #confirmar {
+        width: 100%;
+    }
+}

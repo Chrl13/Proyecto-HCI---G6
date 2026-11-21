@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BellasBotique — Facturas simuladas</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/facturas.js" defer></script>
+</head>
+<body>
+  <header>
+    <p>BELLASBOTIQUE</p>
+    <h1>Facturas simuladas</h1>
+    <nav aria-label="Navegación del módulo">
+      <a href="../index.html">Carrito</a>
+      <a href="../paginas/pago.html">Pago</a>
+      <a href="../paginas/facturas.html" aria-current="page">Facturas</a>
+    </nav>
+  </header>
+  <main>
+    <section aria-labelledby="titulo-facturas">
+      <h2 id="titulo-facturas">Historial de compras</h2>
+      <label for="historial">Selecciona una factura</label>
+      <select id="historial"></select>
+      <article id="factura" hidden></article>
+    </section>
+    <p id="mensaje" role="status" aria-live="polite"></p>
+  </main>
+  <footer>BellasBotique — Prototipo universitario</footer>
+</body>
+</html>
