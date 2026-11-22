@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BellasBotique — Gestión de usuarios</title>
+
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/gestion-usuarios.css">
+
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/usuarios.js" defer></script>
+  <script src="../js/sesion.js" defer></script>
+  <script src="../js/gestion-usuarios.js" defer></script>
+</head>
+
+<body data-roles="Administrador">
+
+  <header>
+    <p>BELLASBOTIQUE</p>
+    <h1>Gestión de usuarios</h1>
+
+    <nav aria-label="Navegación administrativa">
+      <a href="gestion-usuarios.html" data-roles="Administrador" aria-current="page">Usuarios</a>
+      <a href="gestion-productos.html">Productos</a>
+      <a href="ventas.html">Ventas</a>
+      <a href="reportes.html">Reportes</a>
+      <a href="bitacora.html" data-roles="Administrador">Bitácora</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section aria-labelledby="titulo-usuarios">
+
+      <h2 id="titulo-usuarios">Usuarios registrados</h2>
+
+      <button type="button" id="registrar-colaborador">
+        Registrar colaborador
+      </button>
+
+      <!-- Filtros de usuarios -->
+      <div class="filtros-usuarios">
+
+        <label for="buscar-usuario">Buscar usuario</label>
+        <input type="search" id="buscar-usuario"
+               placeholder="Nombre, cédula o correo">
+
+        <label for="filtro-rol">Rol</label>
+        <select id="filtro-rol">
+          <option value="">Todos los roles</option>
+          <option value="Administrador">Administrador</option>
+          <option value="Vendedor">Vendedor</option>
+          <option value="Cliente">Cliente</option>
+        </select>
+
+      </div>
+
+      <!-- Tabla de usuarios registrados -->
+      <div class="tabla-contenedor">
+        <table id="tabla-usuarios">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Nombre completo</th>
+              <th scope="col">Correo electrónico</th>
+              <th scope="col">Rol</th>
+              <th scope="col">Estado</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+
+          <tbody id="lista-usuarios">
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+    <p id="mensaje" role="status" aria-live="polite"></p>
+
+  </main>
+
+  <footer>BellasBotique — Prototipo Grupo 6</footer>
+
+</body>
+</html>

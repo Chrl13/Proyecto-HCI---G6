@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BellasBotique — Inicio de sesión</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/usuarios.css">
+
+    <script src="../js/datos.js" defer></script>
+    <script src="../js/usuarios.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
+    <script src="../js/login.js" defer></script>
+</head>
+
+<body class="pagina-usuarios">
+
+    <header>
+        <p>BELLASBOTIQUE</p>
+        <h1>Inicio de sesión</h1>
+    </header>
+
+    <main class="contenedor-login">
+
+        <section class="formulario-usuarios" aria-labelledby="titulo-login">
+
+            <h2 id="titulo-login">Iniciar sesión</h2>
+
+            <p>Ingresa tus datos para acceder a tu cuenta.</p>
+
+            <!--Formulario de inicio de sesion -->
+            <form id="formulario-login">
+
+                <label for="correo">Correo electrónico</label>
+                <input type="email"
+                       id="correo"
+                       name="correo"
+                       autocomplete="email"
+                       required>
+
+                <label for="contrasena">Contraseña</label>
+
+                <div class="campo-contrasena">
+
+                    <input type="password"
+                           id="contrasena"
+                           name="contrasena"
+                           autocomplete="current-password"
+                           required>
+                </div>
+
+                <p class="recuperar-contrasena">
+                    <a href="recuperar.html">
+                        ¿Olvidaste tu contraseña?
+                    </a>
+                </p>
+
+                <button type="submit"
+                        id="iniciar-sesion"
+                        class="boton-acceso"
+                        disabled>
+                    Iniciar sesión
+                </button>
+
+                <p id="mensaje" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="opcion-registro">
+
+                <p>¿Todavía no tienes una cuenta?</p>
+
+                <a href="registro.html" class="boton-registro">
+                    Crear una cuenta
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>BellasBotique — Prototipo Grupo 6</footer>
+
+</body>
+</html>

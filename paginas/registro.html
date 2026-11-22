@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BellasBotique — Registro de usuarios</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/usuarios.css">
+
+    <script src="../js/datos.js" defer></script>
+    <script src="../js/usuarios.js" defer></script>
+    <script src="../js/registro.js" defer></script>
+</head>
+
+<body class="pagina-usuarios">
+
+    <header>
+        <p>BELLASBOTIQUE</p>
+        <h1>Registro de usuarios</h1>
+    </header>
+
+    <main class="contenedor-registro">
+
+        <section class="formulario-usuarios" aria-labelledby="titulo-registro">
+
+            <h2 id="titulo-registro">Crear una cuenta</h2>
+            <p>Completa tus datos para registrarte en BellasBotique.</p>
+
+            <form id="formulario-registro">
+
+                <!-- Datos personales del cliente -->
+                <fieldset class="grupo-registro">
+
+                    <legend>Datos personales</legend>
+
+                    <label for="cedula">Cédula</label>
+                    <input type="text"
+                           id="cedula"
+                           name="cedula"
+                           required>
+
+                    <div class="campos-registro">
+
+                        <div>
+                            <label for="nombre">Nombre</label>
+                            <input type="text"
+                                   id="nombre"
+                                   name="nombre"
+                                   autocomplete="given-name"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="apellidos">Apellidos</label>
+                            <input type="text"
+                                   id="apellidos"
+                                   name="apellidos"
+                                   autocomplete="family-name"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="correo">Correo electrónico</label>
+                            <input type="email"
+                                   id="correo"
+                                   name="correo"
+                                   autocomplete="email"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel"
+                                   id="telefono"
+                                   name="telefono"
+                                   autocomplete="tel"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <label for="direccion">Dirección</label>
+                    <textarea id="direccion"
+                              name="direccion"
+                              rows="3"
+                              autocomplete="street-address"
+                              required></textarea>
+
+                </fieldset>
+
+                <!-- Datos para acceder a la cuenta -->
+                <fieldset class="grupo-registro">
+
+                    <legend>Datos de acceso</legend>
+
+                    <div class="campos-registro">
+
+                        <div>
+                            <label for="contrasena">Contraseña</label>
+                            <input type="password"
+                                   id="contrasena"
+                                   name="contrasena"
+                                   autocomplete="new-password"
+                                   aria-describedby="requisitos-contrasena"
+                                   required>
+                        </div>
+
+                        <div>
+                            <label for="confirmar-contrasena">
+                                Confirmar contraseña
+                            </label>
+                            <input type="password"
+                                   id="confirmar-contrasena"
+                                   name="confirmar-contrasena"
+                                   autocomplete="new-password"
+                                   required>
+                        </div>
+
+                    </div>
+
+                    <!-- Requisitos que debe cumplir la contrasena -->
+                    <div class="requisitos-contrasena"
+                         id="requisitos-contrasena">
+
+                        <p>La contraseña debe contener:</p>
+
+                        <ul>
+                            <li>Al menos 8 caracteres.</li>
+                            <li>Una letra mayúscula.</li>
+                            <li>Una letra minúscula.</li>
+                            <li>Un número.</li>
+                            <li>Un carácter especial.</li>
+                        </ul>
+
+                    </div>
+
+                </fieldset>
+
+                <button type="submit"
+                        id="registrar"
+                        class="boton-acceso"
+                        disabled>
+                    Registrarse
+                </button>
+
+                <p id="mensaje" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="opcion-registro">
+
+                <p>¿Ya tienes una cuenta?</p>
+
+                <a href="login.html" class="boton-registro">
+                    Iniciar sesión
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>BellasBotique — Prototipo Grupo 6</footer>
+
+</body>
+</html>

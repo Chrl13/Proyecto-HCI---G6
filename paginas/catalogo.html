@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BellasBotique — Catálogo de productos</title>
+
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/catalogo.css">
+
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/usuarios.js" defer></script>
+  <script src="../js/sesion.js" defer></script>
+</head>
+<body data-roles="Cliente">
+
+  <header>
+    <p>BELLASBOTIQUE</p>
+    <h1>Catálogo de productos</h1>
+
+    <nav aria-label="Navegación del módulo">
+      <a href="catalogo.html" aria-current="page">Catálogo</a>
+      <a href="../index.html">Carrito</a>
+      <a href="pago.html">Pago</a>
+      <a href="facturas.html">Facturas</a>
+      <a href="soporte.html">Soporte</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="titulo-catalogo">
+      <h2 id="titulo-catalogo">Nuestra colección</h2>
+      <p>Encuentra tu próximo estilo favorito.</p>
+
+      <!-- Espacio para los productos del catalogo -->
+      <div id="productos"></div>
+    </section>
+
+    <p id="mensaje" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer>BellasBotique — Prototipo universitario</footer>
+
+</body>
+</html>
