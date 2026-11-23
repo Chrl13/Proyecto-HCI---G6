@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -43,8 +44,7 @@
       <div class="filtros-usuarios">
 
         <label for="buscar-usuario">Buscar usuario</label>
-        <input type="search" id="buscar-usuario"
-               placeholder="Nombre, cédula o correo">
+        <input type="search" id="buscar-usuario" placeholder="Nombre, cédula o correo">
 
         <label for="filtro-rol">Rol</label>
         <select id="filtro-rol">
@@ -77,6 +77,51 @@
 
     </section>
 
+
+    <!-- Formulario para editar usuarios -->
+    <section id="seccion-editar-usuario" hidden>
+      <h2>Editar usuario</h2>
+
+      <form id="formulario-editar-usuario">
+        <input type="hidden" id="editar-id">
+
+        <label for="editar-cedula">Cédula</label>
+        <input type="text" id="editar-cedula" required>
+
+        <label for="editar-nombre">Nombre</label>
+        <input type="text" id="editar-nombre" required>
+
+        <label for="editar-apellidos">Apellidos</label>
+        <input type="text" id="editar-apellidos" required>
+
+        <label for="editar-correo">Correo electrónico</label>
+        <input type="email" id="editar-correo" required>
+
+        <label for="editar-telefono">Teléfono</label>
+        <input type="tel" id="editar-telefono" required>
+
+        <label for="editar-direccion">Dirección</label>
+        <textarea id="editar-direccion" required></textarea>
+
+        <label for="editar-rol">Rol del usuario</label>
+        <select id="editar-rol" required>
+          <option value="Administrador">Administrador</option>
+          <option value="Vendedor">Vendedor</option>
+          <option value="Cliente">Cliente</option>
+        </select>
+
+        <div class="acciones-edicion">
+          <button type="submit" id="guardar-edicion">
+            Guardar cambios
+          </button>
+
+          <button type="button" id="cancelar-edicion">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </section>
+
     <p id="mensaje" role="status" aria-live="polite"></p>
 
   </main>
@@ -84,4 +129,5 @@
   <footer>BellasBotique — Prototipo Grupo 6</footer>
 
 </body>
+
 </html>
