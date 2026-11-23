@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi perfil | BellasBotique</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/usuarios.css">
+
+    <script src="../js/datos.js" defer></script>
+    <script src="../js/usuarios.js" defer></script>
+    <script src="../js/bitacora.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
+    <script src="../js/perfil.js" defer></script>
+</head>
+
+<body class="pagina-usuarios" data-roles="Administrador,Vendedor,Cliente">
+
+    <header>
+        <p>BELLASBOTIQUE</p>
+        <h1>Mi Perfil</h1>
+    </header>
+
+    <main class="contenedor-registro">
+
+        <section class="formulario-usuarios">
+
+            <div class="encabezado-registro-colaborador">
+                <h2>Mi perfil</h2>
+
+                <a href="login.html" id="volver-perfil" class="enlace-volver">
+                    Volver
+                </a>
+            </div>
+            <p>Consulta y actualiza tu información personal.</p>
+
+            <form id="formulario-perfil">
+
+                <label for="perfil-cedula">Cédula</label>
+                <input type="text" id="perfil-cedula" readonly>
+
+                <label for="perfil-correo">Correo electrónico</label>
+                <input type="email" id="perfil-correo" readonly>
+
+                <label for="perfil-nombre">Nombre</label>
+                <input type="text" id="perfil-nombre" required>
+
+                <label for="perfil-apellidos">Apellidos</label>
+                <input type="text" id="perfil-apellidos" required>
+
+                <label for="perfil-telefono">Teléfono</label>
+                <input type="tel" id="perfil-telefono" required>
+
+                <label for="perfil-direccion">Dirección</label>
+                <textarea id="perfil-direccion" required></textarea>
+
+                <button type="submit" id="guardar-perfil" class="boton-acceso">
+                    Guardar cambios
+                </button>
+
+                <p id="mensaje" role="status" aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

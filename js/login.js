@@ -17,7 +17,7 @@ formularioLogin.addEventListener('input', actualizarBotonLogin);
 actualizarBotonLogin();
 
 // Quitar el error cuando el usuario modifica un campo
-formularioLogin.addEventListener('input', function(evento) {
+formularioLogin.addEventListener('input', function (evento) {
     quitarError(evento.target);
     avisar('');
 });
@@ -65,7 +65,7 @@ async function autenticarUsuario() {
 }
 
 // Procesar el formulario de inicio de sesion
-formularioLogin.addEventListener('submit', async function(evento) {
+formularioLogin.addEventListener('submit', async function (evento) {
     evento.preventDefault();
 
     botonIniciarSesion.disabled = true;
@@ -82,6 +82,12 @@ formularioLogin.addEventListener('submit', async function(evento) {
         if (!iniciarSesion(usuario)) {
             return;
         }
+
+        registrarBitacora(
+            'Inicio de sesión',
+            'El usuario inició sesión correctamente.',
+            usuario
+        );
 
         redirigirUsuario(usuario);
 

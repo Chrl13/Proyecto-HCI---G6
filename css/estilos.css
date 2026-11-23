@@ -320,3 +320,61 @@ nav a[aria-current="page"] {
     background-color: #111111;
     color: #ffffff;
 }
+
+/* Enlace para acceder al perfil del usuario */
+.usuario-conectado .enlace-perfil {
+    display: inline-block;
+    color: #111111;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 12px 18px;
+    border: 1px solid #88867e;
+    border-radius: 25px;
+    background-color: transparent;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Efecto al pasar el cursor */
+.usuario-conectado .enlace-perfil:hover {
+    background-color: #eeede6;
+    color: #111111;
+}
+
+/* Tabla del historial de actividades */
+.tabla-bitacora {
+    margin-top: 25px;
+    font-size: 14px;
+}
+
+.tabla-bitacora th,
+.tabla-bitacora td {
+    padding: 15px;
+}
+
+.tabla-bitacora th {
+    font-weight: bold;
+}
+
+.tabla-bitacora tbody tr:hover {
+    background-color: #f0eee8;
+}
+
+/* Mensaje cuando no existen actividades */
+#mensaje-bitacora {
+    margin-top: 20px;
+    color: #77756f;
+}
+
+/* Ajustar la tabla en pantallas pequenas */
+@media (max-width: 700px) {
+    .tabla-bitacora {
+        font-size: 12px;
+    }
+
+    .tabla-bitacora th,
+    .tabla-bitacora td {
+        padding: 8px;
+        overflow-wrap: anywhere;
+    }
+}

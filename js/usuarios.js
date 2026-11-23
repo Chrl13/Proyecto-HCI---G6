@@ -127,3 +127,4 @@ function registrarIntentoLogin(correo, idUsuario, exitoso, motivo) {
         intentosLogin = intentosActualizados;
     }
 }
+

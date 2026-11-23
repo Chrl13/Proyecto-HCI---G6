@@ -49,6 +49,17 @@ function sesionActiva() {
 
 // Cerrar la sesion del usuario
 function cerrarSesion() {
+    const sesion = obtenerSesion();
+
+    // Registrar el cierre de sesion
+    if (sesion && typeof registrarBitacora === 'function') {
+        registrarBitacora(
+            'Cierre de sesión',
+            'El usuario cerró su sesión.',
+            sesion
+        );
+    }
+
     localStorage.removeItem(claveSesion);
     delete window.usuarioActual;
 }
@@ -140,17 +151,22 @@ function mostrarUsuarioConectado() {
     const nombre = document.createElement('span');
     nombre.textContent = sesion.nombre + ' ' + sesion.apellidos;
 
+    const enlacePerfil = document.createElement('a');
+    enlacePerfil.href = new URL('perfil.html', rutaPaginas);
+    enlacePerfil.className = 'enlace-perfil';
+    enlacePerfil.textContent = 'Mi perfil';
+
     const boton = document.createElement('button');
     boton.type = 'button';
     boton.className = 'boton-cerrar-sesion';
     boton.textContent = 'Cerrar sesión';
 
-    boton.addEventListener('click', function() {
+    boton.addEventListener('click', function () {
         cerrarSesion();
         window.location.replace(new URL('login.html', rutaPaginas));
     });
 
-    contenedor.append(nombre, boton);
+    contenedor.append(nombre, enlacePerfil, boton);
     encabezado.prepend(contenedor);
 }
 
@@ -185,7 +201,7 @@ function controlarInactividad() {
         document.addEventListener(evento, actualizarActividad);
     });
 
-    setInterval(function() {
+    setInterval(function () {
         if (!sesionActiva()) {
             cerrarSesion();
 

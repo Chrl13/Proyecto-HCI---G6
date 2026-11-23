@@ -149,7 +149,6 @@
     }
 }
 
-/* Estilo para los campos con errores */
 .pagina-usuarios .campo-error {
     border: 1px solid #bc3030;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23bc3030' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 7v6'/%3E%3Ccircle cx='12' cy='17' r='0.5'/%3E%3C/svg%3E");
@@ -158,13 +157,11 @@
     padding-right: 45px;
 }
 
-/* Mantener el borde rojo al seleccionar el campo */
 .pagina-usuarios .campo-error:focus {
     outline: 1px solid #bc3030;
     outline-offset: 2px;
 }
 
-/* Correo electronico simulado */
 .correo-simulado {
     margin-top: 25px;
     padding: 25px;
@@ -188,7 +185,6 @@
     margin: 20px 0;
 }
 
-/* Contrasena generada */
 .contrasena-generada {
     background-color: #eeede6;
     padding: 15px;
@@ -209,7 +205,6 @@
     resize: vertical;
 }
 
-/* Encabezado del registro de colaboradores */
 .encabezado-registro-colaborador {
     display: flex;
     justify-content: space-between;
@@ -222,8 +217,7 @@
     margin: 0;
 }
 
-/* Boton para volver a gestion de usuarios */
-.encabezado-registro-colaborador .enlace-volver {
+.enlace-volver {
     display: inline-block;
     padding: 12px 18px;
     background-color: #eeede6;
@@ -237,7 +231,7 @@
     transition: background-color 0.2s, color 0.2s;
 }
 
-.encabezado-registro-colaborador .enlace-volver:hover {
+.enlace-volver:hover {
     background-color: #88867e;
     color: #ffffff;
 }
@@ -248,4 +242,31 @@
         flex-direction: column;
         align-items: flex-start;
     }
+}
+
+/* Ajustar el campo de direccion del perfil */
+#perfil-direccion {
+    width: 100%;
+    min-height: 90px;
+    padding: 15px 20px;
+    box-sizing: border-box;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+/* Mostrar los campos del perfil que no se pueden editar */
+#perfil-cedula,
+#perfil-correo {
+    background-color: #eeede6;
+    color: #77756f;
+    border: 1px solid #c8c5bd;
+    cursor: not-allowed;
+}
+
+/* Evitar el efecto de edicion al seleccionar estos campos */
+#perfil-cedula:focus,
+#perfil-correo:focus {
+    outline: none;
+    box-shadow: none;
 }
