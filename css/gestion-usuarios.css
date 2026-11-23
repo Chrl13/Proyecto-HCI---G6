@@ -1,0 +1,203 @@
+
+/* Contenido principal de gestion de usuarios */
+main {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+/* Titulos de las secciones */
+main h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* Boton para registrar colaboradores */
+#registrar-colaborador {
+    background-color: #111111;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    cursor: pointer;
+    margin-bottom: 25px;
+}
+
+#registrar-colaborador:hover:not(:disabled) {
+    background-color: #88867e;
+}
+
+/* Busqueda y filtro de usuarios */
+.filtros-usuarios {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.filtros-usuarios input,
+.filtros-usuarios select {
+    padding: 10px;
+    border: 1px solid #88867e;
+    background-color: #ffffff;
+    color: #111111;
+    font-size: 14px;
+}
+
+/* Contenedor de la tabla */
+.tabla-contenedor {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* Tabla de usuarios */
+#tabla-usuarios {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+#tabla-usuarios th,
+#tabla-usuarios td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #c8c5bd;
+}
+
+#tabla-usuarios th {
+    background-color: #eeede6;
+    font-weight: bold;
+}
+
+#tabla-usuarios tbody tr:hover {
+    background-color: #faf8f2;
+}
+
+/* Botones de acciones */
+.boton-editar,
+.boton-estado {
+    padding: 8px 12px;
+    margin: 3px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+/* Boton para editar usuarios */
+.boton-editar {
+    background-color: #eeede6;
+    color: #111111;
+    border: 1px solid #c8c5bd;
+}
+
+.boton-editar:hover:not(:disabled) {
+    background-color: #c8c5bd;
+}
+
+/* Boton para desactivar usuarios */
+.boton-desactivar {
+    background-color: #f5d6d6;
+    color: #8b2525;
+    border: 1px solid #d9a3a3;
+}
+
+.boton-desactivar:hover:not(:disabled) {
+    background-color: #e9baba;
+}
+
+/* Boton para activar usuarios */
+.boton-activar {
+    background-color: #dcebdc;
+    color: #28613a;
+    border: 1px solid #a7c9ad;
+}
+
+.boton-activar:hover:not(:disabled) {
+    background-color: #c3dec8;
+}
+
+/* Botones deshabilitados */
+.boton-editar:disabled,
+.boton-estado:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Formulario de edicion */
+#seccion-editar-usuario {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 30px;
+    border: 1px solid #c8c5bd;
+    background-color: #ffffff;
+}
+
+#formulario-editar-usuario {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#formulario-editar-usuario input,
+#formulario-editar-usuario textarea,
+#formulario-editar-usuario select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #88867e;
+    box-sizing: border-box;
+    font-size: 14px;
+}
+
+#formulario-editar-usuario textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* Botones del formulario */
+.acciones-edicion {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.acciones-edicion button {
+    padding: 12px 20px;
+    border: 1px solid #88867e;
+    cursor: pointer;
+}
+
+/* Boton para guardar cambios */
+#guardar-edicion {
+    background-color: #111111;
+    color: #ffffff;
+}
+
+#guardar-edicion:hover {
+    background-color: #88867e;
+}
+
+/* Boton para cancelar */
+#cancelar-edicion {
+    background-color: #eeede6;
+    color: #111111;
+}
+
+#cancelar-edicion:hover {
+    background-color: #c8c5bd;
+}
+
+/* Mantener oculto el formulario hasta presionar Editar */
+#seccion-editar-usuario[hidden] {
+    display: none;
+}
+
+/* Adaptar el diseño a pantallas pequeñas */
+@media (max-width: 600px) {
+    .filtros-usuarios {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .acciones-edicion {
+        flex-direction: column;
+    }
+}

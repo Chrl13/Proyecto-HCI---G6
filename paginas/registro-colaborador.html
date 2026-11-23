@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BellasBotique — Bitácora</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/usuarios.css">
+
+    <script src="../js/datos.js" defer></script>
+    <script src="../js/usuarios.js" defer></script>
+    <script src="../js/sesion.js" defer></script>
+    <script src="../js/registro-colaborador.js" defer></script>
+</head>
+
+<body class="pagina-usuarios" data-roles="Administrador">
+
+    <header>
+        <p>BELLASBOTIQUE</p>
+    </header>
+
+    <main class="contenedor-registro">
+        <section class="formulario-usuarios" aria-labelledby="titulo-registro">
+        <div class="encabezado-registro-colaborador">
+            <h2 id="titulo-registro">Registrar colaborador</h2>
+
+            <a href="gestion-usuarios.html" class="enlace-volver">
+                Volver a Gestión de usuarios
+            </a>
+        </div>
+
+        <p>Completa los datos del nuevo colaborador.</p>
+
+            <form id="formulario-colaborador" autocomplete="off">
+
+                <label for="cedula">Cédula</label>
+                <input type="text" id="cedula" required>
+
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" required>
+
+                <label for="apellidos">Apellidos</label>
+                <input type="text" id="apellidos" required>
+
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" required>
+
+                <label for="telefono">Teléfono</label>
+                <input type="tel" id="telefono" required>
+
+                <label for="direccion">Dirección</label>
+                <textarea id="direccion" required></textarea>
+
+                <label for="rol">Rol del colaborador</label>
+                <select id="rol" required>
+                    <option value="">Selecciona un rol</option>
+                    <option value="Administrador">Administrador</option>
+                    <option value="Vendedor">Vendedor</option>
+                </select>
+
+                <label for="contrasena">Contraseña</label>
+                <input type="password" id="contrasena" autocomplete="new-password" required>
+
+                <label for="confirmar-contrasena">Confirmar contraseña</label>
+                <input type="password" id="confirmar-contrasena" autocomplete="new-password" required>
+
+                <button type="submit" id="registrar-colaborador" class="boton-acceso" disabled>
+                    Registrar colaborador
+                </button>
+            </form>
+
+            <p id="mensaje" role="status" aria-live="polite"></p>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>BellasBotique — Prototipo Grupo 6</p>
+    </footer>
+
+</body>
+</html>

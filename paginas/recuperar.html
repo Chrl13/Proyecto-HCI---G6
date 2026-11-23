@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BellasBotique — Recuperar contraseña</title>
+
+    <link rel="stylesheet" href="../css/estilos.css">
+    <link rel="stylesheet" href="../css/usuarios.css">
+
+    <script src="../js/datos.js" defer></script>
+    <script src="../js/usuarios.js" defer></script>
+    <script src="../js/recuperar.js" defer></script>
+</head>
+
+<body class="pagina-usuarios">
+
+    <header>
+        <p>BELLASBOTIQUE</p>
+        <h1>Recuperar contraseña</h1>
+    </header>
+
+    <main class="contenedor-login">
+
+        <section class="formulario-usuarios" aria-labelledby="titulo-recuperar">
+
+            <h2 id="titulo-recuperar">¿Olvidaste tu contraseña?</h2>
+
+            <p>
+                Ingresa el correo electrónico asociado a tu cuenta
+                para recuperar tu contraseña.
+            </p>
+
+            <form id="formulario-recuperar">
+
+                <label for="correo">Correo electrónico</label>
+
+                <input type="email"
+                       id="correo"
+                       name="correo"
+                       autocomplete="email"
+                       required>
+
+                <p class="nota">
+                    Se generará una nueva contraseña de forma simulada.
+                    No se enviarán correos electrónicos reales.
+                </p>
+
+                <button type="submit"
+                        id="recuperar"
+                        class="boton-acceso"
+                        disabled>
+                    Recuperar contraseña
+                </button>
+
+                <p id="mensaje" role="status" aria-live="polite"></p>
+
+                <!-- Correo electronico simulado -->
+                <div id="correo-simulado" class="correo-simulado" hidden>
+                </div>
+
+            </form>
+
+            <div class="opcion-registro">
+
+                <a href="login.html" class="boton-registro">
+                    Volver al inicio de sesión
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>BellasBotique — Prototipo Grupo 6</footer>
+
+</body>
+</html>

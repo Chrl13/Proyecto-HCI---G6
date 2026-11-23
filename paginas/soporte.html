@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BellasBotique — Soporte</title>
+
+  <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/soporte.css">
+
+  <script src="../js/datos.js" defer></script>
+  <script src="../js/usuarios.js" defer></script>
+  <script src="../js/sesion.js" defer></script>
+  <script src="../js/soporte.js" defer></script>
+</head>
+<body data-roles="Cliente">
+
+  <header>
+    <p>BELLASBOTIQUE</p>
+    <h1>Soporte al cliente</h1>
+
+    <nav aria-label="Navegación del módulo">
+      <a href="catalogo.html">Catálogo</a>
+      <a href="../index.html">Carrito</a>
+      <a href="pago.html">Pago</a>
+      <a href="facturas.html">Facturas</a>
+      <a href="soporte.html" aria-current="page">Soporte</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Seccion de preguntas frecuentes -->
+    <section aria-labelledby="titulo-preguntas">
+      <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+      <p>Encuentra respuestas a tus consultas.</p>
+    </section>
+
+    <!-- Seccion de consultas y sugerencias -->
+    <section aria-labelledby="titulo-sugerencias">
+      <h2 id="titulo-sugerencias">Consultas y sugerencias</h2>
+      <p>Estamos para ayudarte. Comparte tus consultas o sugerencias con nosotros.</p>
+    </section>
+
+    <p id="mensaje" role="status" aria-live="polite"></p>
+
+  </main>
+
+  <footer>BellasBotique — Prototipo Grupo 6</footer>
+
+</body>
+</html>

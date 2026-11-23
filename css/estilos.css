@@ -291,3 +291,32 @@ nav a[aria-current="page"] {
         width: 100%;
     }
 }
+
+/* Datos del usuario conectado */
+.usuario-conectado {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
+/* Boton para cerrar sesion */
+.usuario-conectado .boton-cerrar-sesion {
+    background-color: transparent;
+    color: #111111;
+    border: 1px solid #88867e;
+    padding: 8px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+}
+
+/* Estilo al pasar el cursor */
+.usuario-conectado .boton-cerrar-sesion:hover {
+    background-color: #111111;
+    color: #ffffff;
+}
