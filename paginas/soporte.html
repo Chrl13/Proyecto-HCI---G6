@@ -13,33 +13,148 @@
   <script src="../js/sesion.js" defer></script>
   <script src="../js/soporte.js" defer></script>
 </head>
-<body data-roles="Cliente">
+<body data-roles="Cliente,Vendedor,Administrador">
 
   <header>
     <p>BELLASBOTIQUE</p>
     <h1>Soporte al cliente</h1>
 
     <nav aria-label="Navegación del módulo">
-      <a href="catalogo.html">Catálogo</a>
-      <a href="../index.html">Carrito</a>
-      <a href="pago.html">Pago</a>
-      <a href="facturas.html">Facturas</a>
+      <a href="catalogo.html" data-roles="Cliente">Catálogo</a>
+      <a href="../index.html" data-roles="Cliente">Carrito</a>
+      <a href="pago.html" data-roles="Cliente">Pago</a>
+      <a href="facturas.html" data-roles="Cliente">Facturas</a>
+      <a href="gestion-usuarios.html" data-roles="Administrador">Usuarios</a>
+      <a href="gestion-productos.html" data-roles="Vendedor,Administrador">Productos</a>
+      <a href="ventas.html" data-roles="Vendedor,Administrador">Ventas</a>
+      <a href="reportes.html" data-roles="Vendedor,Administrador">Reportes</a>
+      <a href="bitacora.html" data-roles="Administrador">Bitácora</a>
       <a href="soporte.html" aria-current="page">Soporte</a>
     </nav>
   </header>
 
   <main>
 
-    <!-- Seccion de preguntas frecuentes -->
     <section aria-labelledby="titulo-preguntas">
       <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
-      <p>Encuentra respuestas a tus consultas.</p>
+      <p>Encuentra respuestas rápidas a las consultas más comunes.</p>
+
+      <div class="faq">
+        <details>
+          <summary>¿Cómo realizo una compra?</summary>
+          <p>Explora el catálogo, agrega productos al carrito y continúa al paso de pago.</p>
+        </details>
+
+        <details>
+          <summary>¿Los pagos son reales?</summary>
+          <p>No. En este prototipo el pago y las facturas son simulados y se guardan solo en este navegador.</p>
+        </details>
+
+        <details>
+          <summary>¿Dónde puedo consultar mis facturas?</summary>
+          <p>En el módulo “Facturas” puedes revisar las facturas generadas durante la sesión.</p>
+        </details>
+
+        <details>
+          <summary>¿Cómo hago una consulta al vendedor?</summary>
+          <p>Usa el chat de soporte. Tus mensajes quedan guardados para que un vendedor pueda responderlos.</p>
+        </details>
+
+        <details>
+          <summary>¿Puedo enviar una sugerencia?</summary>
+          <p>Sí. El formulario de sugerencias envía tu comentario a la administración.</p>
+        </details>
+      </div>
     </section>
 
-    <!-- Seccion de consultas y sugerencias -->
-    <section aria-labelledby="titulo-sugerencias">
-      <h2 id="titulo-sugerencias">Consultas y sugerencias</h2>
-      <p>Estamos para ayudarte. Comparte tus consultas o sugerencias con nosotros.</p>
+    <section id="seccion-encuesta" aria-labelledby="titulo-encuesta" hidden>
+      <h2 id="titulo-encuesta">Encuesta de satisfacción</h2>
+      <p>Califica tu experiencia del 1 al 5 y déjanos tus comentarios.</p>
+
+      <form id="formulario-encuesta">
+        <fieldset class="puntuacion">
+          <legend>Puntuación</legend>
+          <label class="opcion-puntuacion"><input type="radio" name="puntuacion" value="1" required> 1</label>
+          <label class="opcion-puntuacion"><input type="radio" name="puntuacion" value="2"> 2</label>
+          <label class="opcion-puntuacion"><input type="radio" name="puntuacion" value="3"> 3</label>
+          <label class="opcion-puntuacion"><input type="radio" name="puntuacion" value="4"> 4</label>
+          <label class="opcion-puntuacion"><input type="radio" name="puntuacion" value="5"> 5</label>
+        </fieldset>
+
+        <label for="comentarios-encuesta">Comentarios</label>
+        <textarea id="comentarios-encuesta" required maxlength="500" placeholder="Cuéntanos qué podemos mejorar"></textarea>
+
+        <div class="acciones-formulario">
+          <button type="submit">Enviar encuesta</button>
+        </div>
+      </form>
+
+      <div id="resumen-encuesta" class="resumen" aria-live="polite"></div>
+    </section>
+
+    <section id="seccion-sugerencias" aria-labelledby="titulo-sugerencias" hidden>
+      <h2 id="titulo-sugerencias">Sugerencias para la administración</h2>
+      <p>Comparte tus ideas para mejorar BellasBotique.</p>
+
+      <form id="formulario-sugerencia">
+        <label for="asunto-sugerencia">Asunto</label>
+        <input type="text" id="asunto-sugerencia" required maxlength="80" placeholder="Resumen de tu sugerencia">
+
+        <label for="mensaje-sugerencia">Mensaje</label>
+        <textarea id="mensaje-sugerencia" required maxlength="500" placeholder="Describe tu sugerencia"></textarea>
+
+        <div class="acciones-formulario">
+          <button type="submit">Enviar sugerencia</button>
+        </div>
+      </form>
+
+      <div id="sugerencias-enviadas" class="listado" aria-live="polite"></div>
+    </section>
+
+    <section id="seccion-sugerencias-recibidas" aria-labelledby="titulo-sugerencias-recibidas" hidden>
+      <h2 id="titulo-sugerencias-recibidas">Sugerencias recibidas</h2>
+      <p>Sugerencias enviadas por los clientes.</p>
+      <div id="lista-sugerencias-recibidas" class="listado"></div>
+    </section>
+
+    <section id="seccion-encuestas-recibidas" aria-labelledby="titulo-encuestas-recibidas" hidden>
+      <h2 id="titulo-encuestas-recibidas">Encuestas de satisfacción</h2>
+      <p>Opiniones enviadas por los clientes.</p>
+      <div id="lista-encuestas-recibidas" class="listado"></div>
+    </section>
+
+    <section id="seccion-chat" aria-labelledby="titulo-chat">
+      <h2 id="titulo-chat">Chat de soporte</h2>
+      <p>Los mensajes se guardan en este navegador para que puedan ser atendidos por un vendedor.</p>
+
+      <div id="panel-chat-cliente" hidden>
+        <div id="mensajes-cliente" class="mensajes" role="log" aria-live="polite"></div>
+
+        <form id="formulario-chat-cliente">
+          <label for="texto-chat-cliente">Tu consulta</label>
+          <textarea id="texto-chat-cliente" required maxlength="500" placeholder="Escribe aquí tu consulta"></textarea>
+
+          <div class="acciones-formulario">
+            <button type="submit">Enviar consulta</button>
+          </div>
+        </form>
+      </div>
+
+      <div id="panel-chat-vendedor" hidden>
+        <label for="lista-conversaciones">Consultas recibidas</label>
+        <select id="lista-conversaciones"></select>
+
+        <div id="mensajes-vendedor" class="mensajes" role="log" aria-live="polite"></div>
+
+        <form id="formulario-chat-vendedor">
+          <label for="texto-chat-vendedor">Respuesta</label>
+          <textarea id="texto-chat-vendedor" required maxlength="500" placeholder="Escribe tu respuesta"></textarea>
+
+          <div class="acciones-formulario">
+            <button type="submit">Responder</button>
+          </div>
+        </form>
+      </div>
     </section>
 
     <p id="mensaje" role="status" aria-live="polite"></p>

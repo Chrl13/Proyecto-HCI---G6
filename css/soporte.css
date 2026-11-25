@@ -1,0 +1,149 @@
+[hidden] {
+    display: none !important;
+}
+
+.faq {
+    display: grid;
+    gap: 12px;
+    max-width: 860px;
+}
+
+.faq details {
+    border: 1px solid #c8c5bd;
+    background: #ffffff;
+    padding: 14px 16px;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.faq p {
+    margin: 12px 0 0;
+    color: #55544f;
+}
+
+form {
+    max-width: 640px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 96px;
+    padding: 12px 16px;
+    border: 1px solid #88867e;
+    border-radius: 0;
+    background: #faf8f2;
+    color: #111111;
+    font: inherit;
+    resize: vertical;
+}
+
+.puntuacion {
+    border: 1px solid #c8c5bd;
+    padding: 12px 16px;
+    margin: 16px 0;
+}
+
+.puntuacion legend {
+    padding: 0 8px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.opcion-puntuacion {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 14px 0 0;
+}
+
+.opcion-puntuacion input {
+    width: auto;
+}
+
+.acciones-formulario {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.resumen,
+.listado {
+    max-width: 760px;
+    margin-top: 20px;
+}
+
+.tarjeta {
+    border-bottom: 1px solid #c8c5bd;
+    padding: 14px 0;
+}
+
+.tarjeta h3 {
+    margin: 0 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 1.1rem;
+}
+
+.tarjeta p {
+    margin: 4px 0;
+}
+
+.mensajes {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 760px;
+    min-height: 180px;
+    max-height: 360px;
+    overflow-y: auto;
+    border: 1px solid #c8c5bd;
+    background: #ffffff;
+    padding: 14px;
+    margin-bottom: 16px;
+}
+
+.mensaje {
+    align-self: flex-start;
+    max-width: 80%;
+    padding: 10px 12px;
+    border: 1px solid #d8d5cc;
+    background: #eeede6;
+}
+
+.mensaje-propio {
+    align-self: flex-end;
+    border-color: #111111;
+    background: #111111;
+    color: #ffffff;
+}
+
+.mensaje-cabecera {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+}
+
+.mensaje p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    .mensaje {
+        max-width: 100%;
+    }
+
+    .opcion-puntuacion {
+        margin-bottom: 8px;
+    }
+}
