@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BellasBotique — Bitácora</title>
   <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/bitacora.css">
 
   <script src="../js/datos.js" defer></script>
   <script src="../js/usuarios.js" defer></script>
   <script src="../js/sesion.js" defer></script>
+  <script src="../js/bitacora.js" defer></script>
 
 </head>
 
@@ -28,10 +30,28 @@
   </header>
 
   <main>
-    <!-- Contenido de la bitacora del sistema -->
-    <section>
-      <h2>Historial de actividades</h2>
+    <section aria-labelledby="titulo-bitacora">
+      <h2 id="titulo-bitacora">Historial de actividades</h2>
+      <p class="nota">Registro de las acciones realizadas por los usuarios del sistema. Solo visible para el administrador.</p>
+      <label for="buscar-actividad">Buscar actividad</label>
+      <input type="search" id="buscar-actividad" placeholder="Usuario, rol o acción">
+      <p id="resumen-bitacora" class="nota"></p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Fecha</th>
+              <th scope="col">Usuario</th>
+              <th scope="col">Rol</th>
+              <th scope="col">Acción</th>
+              <th scope="col">Detalle</th>
+            </tr>
+          </thead>
+          <tbody id="lista-bitacora"></tbody>
+        </table>
+      </div>
     </section>
+    <p id="mensaje" role="status" aria-live="polite"></p>
   </main>
 
   <footer>BellasBotique — Prototipo Grupo 6</footer>

@@ -83,6 +83,7 @@ formularioLogin.addEventListener('submit', async function(evento) {
             return;
         }
 
+        registrarActividad('Inició sesión', 'Rol: ' + usuario.rol);
         redirigirUsuario(usuario);
 
     } catch (error) {

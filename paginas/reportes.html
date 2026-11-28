@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BellasBotique — Reportes</title>
   <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/reportes.css">
 
   <script src="../js/datos.js" defer></script>
   <script src="../js/usuarios.js" defer></script>
   <script src="../js/sesion.js" defer></script>
+  <script src="../js/reportes.js" defer></script>
 
 </head>
 
@@ -29,10 +31,72 @@
   </header>
 
   <main>
-    <!-- Contenido de los reportes -->
-    <section>
-      <h2>Reportes diarios</h2>
+    <p class="solo-impresion">BellasBotique · Reporte de ventas</p>
+
+    <section aria-labelledby="titulo-consulta">
+      <h2 id="titulo-consulta">Consultar reportes</h2>
+      <form id="formulario-consulta">
+        <div class="filtros-reportes">
+          <div>
+            <label for="fecha-desde">Desde</label>
+            <input type="date" id="fecha-desde">
+          </div>
+          <div>
+            <label for="fecha-hasta">Hasta</label>
+            <input type="date" id="fecha-hasta">
+          </div>
+          <div>
+            <label for="agrupacion">Agrupar por</label>
+            <select id="agrupacion">
+              <option value="dia">Día</option>
+              <option value="mes">Mes</option>
+              <option value="rango">Rango completo</option>
+            </select>
+          </div>
+        </div>
+        <div class="acciones-reportes">
+          <button type="submit">Consultar</button>
+          <button type="button" id="limpiar-filtro">Ver todos</button>
+          <button type="button" id="imprimir-reportes">Imprimir / guardar PDF</button>
+        </div>
+      </form>
+      <p class="nota">Elige una sola fecha para consultar ese día o un rango para comparar varios. Ctrl + P también guarda el reporte en PDF.</p>
+      <p id="resumen-consulta" class="nota"></p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th id="periodo-encabezado" scope="col">Fecha</th>
+              <th scope="col">Ventas</th>
+              <th scope="col">Productos vendidos</th>
+              <th scope="col">Ingresos</th>
+            </tr>
+          </thead>
+          <tbody id="lista-consulta"></tbody>
+        </table>
+      </div>
     </section>
+
+    <section aria-labelledby="titulo-detalle-reportes">
+      <h2 id="titulo-detalle-reportes">Detalle de ventas</h2>
+      <p class="nota">Los ingresos consideran solo los pagos exitosos. Los estados Pendiente y Fallido se muestran, pero no generan ingresos.</p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Factura</th>
+              <th scope="col">Fecha de la venta</th>
+              <th scope="col">Estado del pago</th>
+              <th scope="col">Creación del carrito</th>
+              <th scope="col">Productos</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="lista-detalle-reportes"></tbody>
+        </table>
+      </div>
+    </section>
+    <p id="mensaje" role="status" aria-live="polite"></p>
   </main>
 
   <footer>BellasBotique — Prototipo Grupo 6</footer>

@@ -5,10 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BellasBotique — Ventas</title>
   <link rel="stylesheet" href="../css/estilos.css">
+  <link rel="stylesheet" href="../css/ventas.css">
 
   <script src="../js/datos.js" defer></script>
   <script src="../js/usuarios.js" defer></script>
   <script src="../js/sesion.js" defer></script>
+  <script src="../js/ventas.js" defer></script>
 
 </head>
 
@@ -29,10 +31,27 @@
   </header>
 
   <main>
-    <!-- Contenido de la gestion de ventas -->
-    <section>
-      <h2>Ventas registradas</h2>
+    <section aria-labelledby="titulo-ventas">
+      <h2 id="titulo-ventas">Ventas registradas</h2>
+      <p id="resumen-ventas" class="nota"></p>
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Factura</th>
+              <th scope="col">Cliente</th>
+              <th scope="col">Productos vendidos</th>
+              <th scope="col">Estado del pago</th>
+              <th scope="col">Creación del carrito</th>
+              <th scope="col">Fecha de la venta</th>
+              <th scope="col">Total</th>
+            </tr>
+          </thead>
+          <tbody id="lista-ventas"></tbody>
+        </table>
+      </div>
     </section>
+    <p id="mensaje" role="status" aria-live="polite"></p>
   </main>
 
   <footer>BellasBotique — Prototipo Grupo 6</footer>

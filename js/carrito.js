@@ -21,6 +21,7 @@ function agregarAlCarrito(producto) {
       precio: redondear(producto.precio), imagen: producto.imagen ? new URL(producto.imagen, document.baseURI).href : new URL('sin-imagen.jpg', rutaImagenes).href, cantidad: 1 });
   }
   guardarDatos(claveCarrito, carrito);
+  registrarInicioCarrito();
   if (document.getElementById('carrito')) mostrarCarrito();
   avisar('Producto agregado al carrito.');
 }
@@ -32,13 +33,23 @@ function cambiarCantidad(id, cambio) {
   producto.cantidad += cambio;
   if (producto.cantidad <= 0) carrito = carrito.filter(item => item.id !== id);
   guardarDatos(claveCarrito, carrito);
+  actualizarFechaCarrito();
   mostrarCarrito();
 }
 
 function eliminarProducto(id) {
   carrito = carrito.filter(item => item.id !== id);
   guardarDatos(claveCarrito, carrito);
+  actualizarFechaCarrito();
   mostrarCarrito();
+}
+
+function actualizarFechaCarrito() {
+  if (carrito.length) {
+    registrarInicioCarrito();
+  } else {
+    limpiarFechaCarrito();
+  }
 }
 
 function mostrarCarrito() {
@@ -91,5 +102,6 @@ if (document.getElementById('carrito')) {
   document.getElementById('continuar').addEventListener('click', () => {
     window.location.href = 'paginas/pago.html';
   });
+  actualizarFechaCarrito();
   mostrarCarrito();
 }

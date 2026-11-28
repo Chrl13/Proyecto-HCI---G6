@@ -1,0 +1,7 @@
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+#buscar-actividad {
+    max-width: 360px;
+}

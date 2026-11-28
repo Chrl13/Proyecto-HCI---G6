@@ -13,10 +13,14 @@ function mostrarFactura(numero) {
   contenedor.replaceChildren();
   contenedor.hidden = !factura;
   if (!factura) return;
+  const fechaCarritoTexto = fechaCarrito(factura) ? fechaLegible(fechaCarrito(factura)) : 'No disponible';
+
   contenedor.append(crearTexto('h3', 'BellasBotique · Factura ' + factura.numero),
     crearTexto('p', 'Fecha: ' + new Date(factura.fecha).toLocaleString('es-CR')),
     crearTexto('p', 'Cliente: ' + factura.cliente),
-    crearTexto('p', 'Método de pago: ' + (factura.pago ? factura.pago.metodo : factura.metodo) + ' (simulado)'));
+    crearTexto('p', 'Método de pago: ' + (factura.pago ? factura.pago.metodo : factura.metodo) + ' (simulado)'),
+    crearTexto('p', 'Estado del pago: ' + estadoPago(factura)),
+    crearTexto('p', 'Fecha de creación del carrito: ' + fechaCarritoTexto));
   const envoltura = crearTexto('div', '', 'tabla');
   const tabla = document.createElement('table');
   const encabezado = tabla.createTHead().insertRow();

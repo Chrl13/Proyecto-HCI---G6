@@ -136,6 +136,8 @@ function cambiarEstadoUsuario(idUsuario) {
     }
 
     usuarios = usuariosActualizados;
+    registrarActividad('Cambió estado de usuario',
+        usuario.nombre + ' ' + usuario.apellidos + ' → ' + (usuario.activo ? 'Inactivo' : 'Activo'));
     mostrarUsuarios();
     avisar('El estado del usuario se actualizó correctamente.');
 }
@@ -304,6 +306,8 @@ formularioEditarUsuario.addEventListener('submit', function (evento) {
 
     usuarios = usuariosActualizados;
     clientes = clientesActualizados;
+    registrarActividad('Editó usuario',
+        usuario.nombre + ' ' + usuario.apellidos + ' · Rol: ' + rolFinal);
 
     seccionEditarUsuario.hidden = true;
     formularioEditarUsuario.reset();

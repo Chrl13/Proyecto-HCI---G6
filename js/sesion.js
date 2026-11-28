@@ -49,6 +49,12 @@ function sesionActiva() {
 
 // Cerrar la sesion del usuario
 function cerrarSesion() {
+    const sesion = obtenerSesion();
+
+    if (sesion) {
+        registrarActividad('Cerró sesión', sesion.nombre + ' ' + sesion.apellidos);
+    }
+
     localStorage.removeItem(claveSesion);
     delete window.usuarioActual;
 }
@@ -196,7 +202,25 @@ function controlarInactividad() {
     }, 1000);
 }
 
+function registrarVisitaPagina() {
+    if (!document.body.dataset.roles || !sesionActiva()) {
+        return;
+    }
+
+    const sesion = obtenerSesion();
+    const permitidos = document.body.dataset.roles.split(',');
+
+    if (!permitidos.includes(sesion.rol)) {
+        return;
+    }
+
+    const pagina = location.pathname.split('/').pop();
+    const titulo = document.title.replace('BellasBotique — ', '') || pagina;
+    registrarActividad('Visitó ' + titulo);
+}
+
 verificarAccesoPagina();
 mostrarOpcionesPorRol();
 mostrarUsuarioConectado();
 controlarInactividad();
+registrarVisitaPagina();

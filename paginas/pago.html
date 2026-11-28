@@ -35,9 +35,15 @@
           <input id="cliente" name="cliente" maxlength="80" autocomplete="name">
           <label for="metodo">Método de pago</label>
           <select id="metodo" name="metodo" required>
-            <option value="Efectivo">Efectivo</option>
+            <option value="Efectivo">Transferencia</option>
             <option value="Tarjeta">Tarjeta</option>
             <option value="SINPE">SINPE</option>
+          </select>
+          <label for="estado-pago">Estado del pago (simulación)</label>
+          <select id="estado-pago" name="estado-pago" required>
+            <option value="Exitoso">Exitoso</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Fallido">Fallido</option>
           </select>
           <p class="nota">Pago simulado. No se solicitan datos bancarios ni se realizan cobros.</p>
           <button id="confirmar" type="submit">Confirmar compra simulada</button>

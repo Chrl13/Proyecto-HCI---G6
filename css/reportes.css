@@ -1,0 +1,95 @@
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.estado {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid #88867e;
+    border-radius: 12px;
+    font-size: .85rem;
+    text-transform: uppercase;
+}
+
+.estado-exitoso {
+    border-color: #2f6b3c;
+    color: #2f6b3c;
+}
+
+.estado-pendiente {
+    border-color: #8a6d1f;
+    color: #8a6d1f;
+}
+
+.estado-fallido {
+    border-color: #9c2f2f;
+    color: #9c2f2f;
+}
+
+.filtros-reportes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.filtros-reportes > div {
+    min-width: 180px;
+    flex: 1;
+}
+
+.filtros-reportes label {
+    margin-top: 0;
+}
+
+.acciones-reportes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.solo-impresion {
+    display: none;
+}
+
+@media print {
+    header nav,
+    .usuario-conectado,
+    #formulario-consulta,
+    #mensaje,
+    footer {
+        display: none !important;
+    }
+
+    header {
+        border: none;
+        padding: 0;
+    }
+
+    main {
+        max-width: none;
+        padding: 0;
+    }
+
+    section {
+        break-inside: avoid;
+        border: none;
+        margin-bottom: 20px;
+        padding: 0;
+    }
+
+    .solo-impresion {
+        display: block;
+        font-size: 1.2rem;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    th {
+        background: #ffffff !important;
+    }
+
+    .tabla-contenedor {
+        overflow: visible;
+    }
+}

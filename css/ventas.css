@@ -1,0 +1,27 @@
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.estado {
+    display: inline-block;
+    padding: 4px 10px;
+    border: 1px solid #88867e;
+    border-radius: 12px;
+    font-size: .85rem;
+    text-transform: uppercase;
+}
+
+.estado-exitoso {
+    border-color: #2f6b3c;
+    color: #2f6b3c;
+}
+
+.estado-pendiente {
+    border-color: #8a6d1f;
+    color: #8a6d1f;
+}
+
+.estado-fallido {
+    border-color: #9c2f2f;
+    color: #9c2f2f;
+}

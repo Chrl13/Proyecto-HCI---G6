@@ -135,6 +135,7 @@ formularioColaborador.addEventListener('submit', async function (evento) {
 
         // Guardar el nuevo colaborador
         if (await registrarColaborador()) {
+            registrarActividad('Registró colaborador', rol.value + ' · ' + correo.value.trim().toLowerCase());
             formularioColaborador.reset();
             avisar('El colaborador se registró correctamente.');
         }

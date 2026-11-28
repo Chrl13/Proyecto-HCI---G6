@@ -118,6 +118,7 @@ function inicializarSoporte() {
         }
 
         encuestasSoporte = actualizadas;
+        registrarActividad('Envió encuesta de satisfacción', 'Puntuación: ' + registro.puntuacion);
         formularioEncuesta.reset();
         mostrarResumenEncuesta();
         avisar('¡Gracias! Tu opinión se guardó correctamente.');
@@ -235,6 +236,7 @@ function inicializarSoporte() {
         }
 
         sugerenciasSoporte = actualizadas;
+        registrarActividad('Envió sugerencia', registro.asunto);
         formularioSugerencia.reset();
         mostrarSugerencias();
         avisar('Tu sugerencia fue enviada a la administración.');
@@ -353,6 +355,7 @@ function inicializarSoporte() {
         }
 
         mensajesSoporte = actualizados;
+        registrarActividad('Envió mensaje de soporte', 'Conversación #' + idConversacion);
         return true;
     }
 
