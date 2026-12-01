@@ -1,8 +1,56 @@
 const formularioProducto = document.getElementById('form-producto');
 let idEditado = null;
+let imagenSeleccionada = '';
+let lecturaImagen = 0;
+const campoImagen = document.getElementById('imagen');
+const vistaImagen = document.getElementById('vista-imagen');
+const guardarProducto = formularioProducto.querySelector('[type="submit"]');
+function mostrarVistaImagen(imagen) {
+  vistaImagen.hidden = !imagen;
+  if (imagen) vistaImagen.src = imagenProducto({imagen});
+  else vistaImagen.removeAttribute('src');
+}
+function reiniciarImagen(imagen = '') {
+  lecturaImagen++;
+  campoImagen.value = '';
+  imagenSeleccionada = imagen;
+  guardarProducto.disabled = false;
+  mostrarVistaImagen(imagen);
+}
+campoImagen.addEventListener('change', () => {
+  const turno = ++lecturaImagen;
+  const archivo = campoImagen.files[0];
+  guardarProducto.disabled = false;
+  if (!archivo) return;
+  if (!['image/jpeg','image/png','image/webp'].includes(archivo.type) || archivo.size > 150 * 1024) {
+    campoImagen.value = '';
+    return avisar('Selecciona una imagen JPG, PNG o WEBP de máximo 150 KB.');
+  }
+  guardarProducto.disabled = true;
+  const lector = new FileReader();
+  lector.onload = () => {
+    if (turno !== lecturaImagen) return;
+    const prueba = new Image();
+    prueba.onload = () => {
+      if (turno !== lecturaImagen) return;
+      imagenSeleccionada = lector.result;
+      mostrarVistaImagen(imagenSeleccionada);
+      guardarProducto.disabled = false;
+    };
+    prueba.onerror = lector.onerror;
+    prueba.src = lector.result;
+  };
+  lector.onerror = () => {
+    if (turno !== lecturaImagen) return;
+    campoImagen.value = '';
+    guardarProducto.disabled = false;
+    avisar('No se pudo leer la imagen.');
+  };
+  lector.readAsDataURL(archivo);
+});
 function permisoProductos() { return verificarAcceso(['Administrador','Vendedor']); }
 function limpiarFormularioProducto() {
-  idEditado = null; formularioProducto.reset();
+  idEditado = null; formularioProducto.reset(); reiniciarImagen();
   document.getElementById('titulo-formulario').textContent = 'Registrar producto';
 }
 function mostrarGestionProductos() {
@@ -24,7 +72,8 @@ function mostrarGestionProductos() {
 function editarProducto(p) {
   if (!permisoProductos()) return;
   idEditado = p.id;
-  ['nombre','descripcion','precio','stock','categoria','proveedor','imagen'].forEach(c=>formularioProducto.elements[c].value=p[c]);
+  ['nombre','descripcion','precio','stock','categoria','proveedor'].forEach(c=>formularioProducto.elements[c].value=p[c]);
+  reiniciarImagen(p.imagen || '');
   document.getElementById('titulo-formulario').textContent='Editar producto';
   formularioProducto.elements.nombre.focus();
 }
@@ -39,14 +88,15 @@ function cambiarEstadoProducto(id) {
 }
 if (permisoProductos()) {
   formularioProducto.addEventListener('submit',e=>{
-    e.preventDefault(); if (!permisoProductos()) return;
+    e.preventDefault(); if (guardarProducto.disabled || !permisoProductos()) return;
     const datos = new FormData(formularioProducto);
     const lista = obtenerProductos(); const anterior = lista.find(p=>p.id===idEditado);
     if (idEditado !== null && !anterior) return avisar('El producto ya no existe.');
     const p = {id:anterior?.id || crypto.randomUUID(),activo:anterior?.activo ?? true};
-    ['nombre','descripcion','categoria','proveedor','imagen'].forEach(c=>p[c]=String(datos.get(c)).trim());
+    ['nombre','descripcion','categoria','proveedor'].forEach(c=>p[c]=String(datos.get(c)).trim());
+    p.imagen = imagenSeleccionada;
     p.precio=Number(datos.get('precio')); p.stock=Number(datos.get('stock'));
-    if (!p.nombre || !p.descripcion || !p.proveedor || !categoriasProductos.includes(p.categoria) || !Number.isFinite(p.precio) || p.precio<=0 || !Number.isSafeInteger(p.stock) || p.stock<0 || (p.imagen && (!/^[\w.-]+$/.test(p.imagen)||p.imagen==='..'))) return avisar('Revisa los datos ingresados.');
+    if (!p.nombre || !p.descripcion || !p.proveedor || !categoriasProductos.includes(p.categoria) || !Number.isFinite(p.precio) || p.precio<=0 || !Number.isSafeInteger(p.stock) || p.stock<0) return avisar('Revisa los datos ingresados.');
     if (anterior) lista[lista.indexOf(anterior)]=p; else lista.push(p);
     if (!guardarDatos(claveProductos,lista)) return;
     const registrado=registrarActividadProducto(anterior?(anterior.stock !== p.stock ? 'Modificación y cambio de stock' : 'Modificación'):'Alta',p);

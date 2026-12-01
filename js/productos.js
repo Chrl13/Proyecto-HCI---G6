@@ -18,6 +18,7 @@ function productosStockBajo(limite = 5) {
   return obtenerProductos().filter(p => p.activo && p.stock <= limite);
 }
 function imagenProducto(p) {
+  if (/^data:image\/(jpeg|png|webp);base64,/.test(p.imagen || '')) return p.imagen;
   return new URL(p.imagen || 'sin-imagen.jpg', rutaImagenes).href;
 }
 function registrarActividadProducto(accion,p) {
