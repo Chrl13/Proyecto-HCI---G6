@@ -12,6 +12,9 @@
   <script src="../js/datos.js" defer></script>
   <script src="../js/usuarios.js" defer></script>
   <script src="../js/sesion.js" defer></script>
+  <script src="../js/productos.js" defer></script>
+  <script src="../js/carrito.js" defer></script>
+  <script src="../js/catalogo.js" defer></script>
 </head>
 <body data-roles="Cliente">
 
@@ -34,7 +37,9 @@
       <p>Encuentra tu próximo estilo favorito.</p>
 
       <!-- Espacio para los productos del catalogo -->
-      <div id="productos"></div>
+      <label for="filtro">Categoría</label>
+      <select id="filtro"><option value="">Todas</option><option>Ropa</option><option>Calzado</option><option>Accesorios</option></select>
+      <div id="productos" class="productos"></div>
     </section>
 
     <p id="mensaje" role="status" aria-live="polite"></p>
