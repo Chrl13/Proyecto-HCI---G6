@@ -69,3 +69,7 @@
     font-size: 32px;
     font-weight: normal;
 }
+#filtro { max-width: 280px; margin-bottom: 24px; }
+#productos .producto { display: flex; flex-direction: column; }
+#productos .producto img { object-fit: contain; }
+#productos .producto button { margin-top: auto; }
