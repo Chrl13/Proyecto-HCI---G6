@@ -42,7 +42,7 @@
           <label>Stock<input name="stock" type="number" min="0" step="1" required></label>
           <label>Categoría<select name="categoria"><option>Ropa</option><option>Calzado</option><option>Accesorios</option></select></label>
           <label>Proveedor<input name="proveedor" required maxlength="100"></label>
-          <label>Imagen (archivo en imagenes/productos)<input name="imagen" placeholder="blusa.jpg"></label>
+          <label>Imagen del producto<input type="file" name="imagen" id="imagen" accept="image/jpeg,image/png,image/webp"><small>JPG, PNG o WEBP. Máximo 150 KB.</small><img id="vista-imagen" alt="Vista previa del producto" hidden></label>
         </div>
         <button type="submit">Guardar producto</button> <button type="button" id="cancelar">Cancelar</button>
       </form>
