@@ -2,3 +2,6 @@
 .campos input,.campos select { display:block; margin-top:6px; }
 #lista-productos button { margin:3px; white-space:nowrap; }
 @media(max-width:700px){ .campos {grid-template-columns:1fr;} }
+
+#vista-imagen { width: 140px; height: 140px; object-fit: contain; margin-top: 8px; }
+#vista-imagen[hidden] { display: none; }
