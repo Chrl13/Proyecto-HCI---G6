@@ -1,3 +1,4 @@
+
 const formularioProducto = document.getElementById('form-producto');
 
 let idEditado = null;
@@ -181,6 +182,18 @@ function mostrarGestionProductos() {
             )
         );
 
+        // Boton para eliminar productos (solo administrador)
+        if (obtenerSesion()?.rol === 'Administrador') {
+
+            acciones.append(
+                crearBotonProducto(
+                    'Eliminar',
+                    () => eliminarProductoInventario(p.id)
+                )
+            );
+
+        }
+
         fila.append(acciones);
         cuerpo.append(fila);
 
@@ -253,6 +266,61 @@ function cambiarEstadoProducto(id) {
         registrado
             ? 'Estado actualizado.'
             : 'Estado actualizado, pero no se guardó la bitácora.'
+    );
+
+}
+
+
+// Eliminar definitivamente un producto
+function eliminarProductoInventario(id) {
+
+    // Verificar que el usuario sea administrador
+    if (!verificarAcceso(['Administrador'])) {
+        return;
+    }
+
+    const lista = obtenerProductos();
+    const p = lista.find(item => item.id === id);
+
+    if (!p) {
+        return;
+    }
+
+    // Solicitar confirmacion antes de eliminar
+    if (!confirm(
+        '¿Deseas eliminar definitivamente el producto "' +
+        p.nombre +
+        '"? Esta acción no se puede deshacer.'
+    )) {
+        return;
+    }
+
+    // Eliminar el producto de la lista
+    const nuevaLista = lista.filter(item => item.id !== id);
+
+    // Guardar los cambios en LocalStorage
+    if (!guardarDatos(claveProductos, nuevaLista)) {
+        return;
+    }
+
+    // Registrar la eliminacion en la bitacora
+    const registrado = registrarActividadProducto(
+        'Eliminación',
+        p
+    );
+
+    // Limpiar el formulario si se estaba editando ese producto
+    if (idEditado === id) {
+        limpiarFormularioProducto();
+    }
+
+    // Actualizar la tabla de productos
+    mostrarGestionProductos();
+
+    avisar(
+        registrado
+            ? 'Producto eliminado correctamente.'
+            : 'Producto eliminado, pero no se guardó la bitácora.'
     );
 
 }
