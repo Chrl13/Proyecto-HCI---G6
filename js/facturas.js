@@ -18,7 +18,7 @@ function mostrarFactura(numero) {
   contenedor.append(crearTexto('h3', 'BellasBotique · Factura ' + factura.numero),
     crearTexto('p', 'Fecha: ' + new Date(factura.fecha).toLocaleString('es-CR')),
     crearTexto('p', 'Cliente: ' + factura.cliente),
-    crearTexto('p', 'Método de pago: ' + (factura.pago ? factura.pago.metodo : factura.metodo) + ' (simulado)'),
+    crearTexto('p', 'Método de pago: ' + (factura.pago ? factura.pago.metodo : factura.metodo) + ''),
     crearTexto('p', 'Estado del pago: ' + estadoPago(factura)),
     crearTexto('p', 'Fecha de creación del carrito: ' + fechaCarritoTexto));
   const envoltura = crearTexto('div', '', 'tabla');
@@ -39,7 +39,7 @@ function mostrarFactura(numero) {
   contenedor.append(envoltura, crearTexto('p', 'Subtotal: ' + dinero(factura.subtotal)),
     crearTexto('p', 'Impuesto (13 %): ' + dinero(factura.impuesto)),
     crearTexto('p', 'Total: ' + dinero(factura.total), 'importe'),
-    crearTexto('p', 'Factura de demostración, sin validez fiscal.', 'nota'));
+    crearTexto('p', ' ', 'nota'));
 }
 
 document.getElementById('historial').addEventListener('change', evento => mostrarFactura(evento.target.value));
